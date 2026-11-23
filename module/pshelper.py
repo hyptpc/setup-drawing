@@ -385,11 +385,16 @@ _IMPORT_LINE_WIDTH = cfg.line_width
 def _use_config_style():
   return getattr(cfg, 'use_config_style', False)
 
+def _use_config_font():
+  ''' use_config_font: true applies only the preset's font settings,
+  leaving the line widths as before. '''
+  return _use_config_style() or getattr(cfg, 'use_config_font', False)
+
 def set_font(font=None, font_size=None):
   if font is None:
-    font = cfg.font if _use_config_style() else _IMPORT_FONT
+    font = cfg.font if _use_config_font() else _IMPORT_FONT
   if font_size is None:
-    font_size = cfg.font_size if _use_config_style() else _IMPORT_FONT_SIZE
+    font_size = cfg.font_size if _use_config_font() else _IMPORT_FONT_SIZE
   print(f'{font} findfont {font_size} scalefont setfont')
 
 #______________________________________________________________________________
