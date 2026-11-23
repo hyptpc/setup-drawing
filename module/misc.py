@@ -50,7 +50,8 @@ def draw_scale():
       dy = -1.4*tic_size
       with ps.transform(0, dy):
         ps.draw_text(f'{scale_length/1e3:.0f} m',
-                     cfg.global_rotation_angle + 180, 0)
+                     cfg.global_rotation_angle + 180, 0,
+                     use_offset=False)
       dtic = scale_length / n_tic
       for i in range(n_tic - 1):
         ps.move_to_xy((i+1)*dtic, 0)
@@ -61,11 +62,13 @@ def draw_scale():
         ps.line_to_xy(0, -tic_size)
         ps.stroke()
         with ps.transform(0, dy):
-          ps.draw_text('0', cfg.global_rotation_angle + 180, 0)
+          ps.draw_text('0', cfg.global_rotation_angle + 180, 0,
+                       use_offset=False)
     else:
       with ps.transform(scale_length/2, 3*subtic_size):
         ps.draw_text(f'{scale_length/1e3:.0f} m',
-                     cfg.global_rotation_angle + 180, 0)
+                     cfg.global_rotation_angle + 180, 0,
+                     use_offset=False)
   ps.set_font()
 
 #______________________________________________________________________________

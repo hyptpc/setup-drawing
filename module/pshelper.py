@@ -147,17 +147,17 @@ def draw_tag(tag, angle, dx, dy, tag_type):
 
 
 #______________________________________________________________________________
-def _text_offset_and_align(align):
+def _text_offset_and_align(align, use_offset=True):
   ''' Apply the optional text_rotation_offset (0 or 180 deg). With 180,
   the text is turned upside down around its anchor, so the alignment
   is mirrored to keep the text on the same side of the anchor. '''
-  offset = getattr(cfg, 'text_rotation_offset', 0)
+  offset = getattr(cfg, 'text_rotation_offset', 0) if use_offset else 0
   if offset % 360 == 180:
     align = {1: -1, -1: 1, 0: 10, 10: 0}[align]
   return offset, align
 
 #______________________________________________________________________________
-def draw_text(text, angle, align):
+def draw_text(text, angle, align, use_offset=True):
   '''
   Align:
     1: left align
@@ -167,9 +167,9 @@ def draw_text(text, angle, align):
   Text between | pairs is rendered as a subscript.
   '''
   if '|' in text:
-    draw_text_sub(text, angle, align)
+    draw_text_sub(text, angle, align, use_offset)
     return
-  offset, align = _text_offset_and_align(align)
+  offset, align = _text_offset_and_align(align, use_offset)
   with transform():
     move_to_xy(0, 0)
     rotate(-cfg.global_rotation_angle + angle + offset)
@@ -186,7 +186,7 @@ def draw_text(text, angle, align):
             f'(A) stringtop neg rmoveto show')
 
 #______________________________________________________________________________
-def draw_text_sub(text, angle, align):
+def draw_text_sub(text, angle, align, use_offset=True):
   ''' draw_text for strings with |subscript| segments (odd parts after
   splitting on |). Subscripts are 0.7x size, dropped by 0.25x size. '''
   parts = text.split('|')
@@ -195,7 +195,7 @@ def draw_text_sub(text, angle, align):
   def set_size(scale=1.0):
     print(f'{cfg.font} findfont {cfg.font_size*scale} scalefont setfont')
 
-  offset, align = _text_offset_and_align(align)
+  offset, align = _text_offset_and_align(align, use_offset)
   with transform():
     move_to_xy(0, 0)
     rotate(-cfg.global_rotation_angle + angle + offset)

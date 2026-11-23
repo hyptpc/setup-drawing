@@ -25,6 +25,7 @@ ftof_shift: 11000     # how far upstream to bring it, FF z [mm]
 hide_labels: [D3, D4, D5, Q7, Q8, S3, BHT, BLC1a, BLC1b, BLC2a, BLC2b]
 
 global_rotation_angle: 14      # degree; beam axis at the FF upward
+text_rotation_offset: 14         # keep labels horizontal on the page
 
 scale_factor: 0.04
 scale_length: 1               # m
