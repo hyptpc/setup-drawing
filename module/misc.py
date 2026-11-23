@@ -84,7 +84,8 @@ def draw_zaxis():
     ps.line_to_xy(*geom.ff_to_xy(z_end), dash=[10, 5])
     ps.stroke()
     if compress:
-      draw_break_line(1400, label=f'~{cfg.ftof_shift/1000:.0f} m')
+      draw_break_line(getattr(cfg, 'ftof_break_z', 1400),
+                      label=f'~{cfg.ftof_shift/1000:.0f} m')
 
 #______________________________________________________________________________
 def draw_break_line(z, length=2300, amp=80, label=None):
@@ -108,6 +109,9 @@ def draw_break_line(z, length=2300, amp=80, label=None):
       ps.line_to_xy(x, y)
   ps.stroke()
   if label:
-    lx, ly = cx + 0.55 * length * px, cy + 0.55 * length * py
+    # Label position along the break line, as a fraction of its
+    # half length (negative: the other side of the axis).
+    f = getattr(cfg, 'ftof_break_label_pos', 0.55)
+    lx, ly = cx + f * length * px, cy + f * length * py
     with ps.transform(lx, ly, -cfg.global_rotation_angle - 90):
       ps.draw_text(label, cfg.global_rotation_angle + 180, 0)

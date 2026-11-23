@@ -92,8 +92,16 @@ def draw_tag(tag, angle, dx, dy, tag_type):
   tag_line_angle = 10
   if not cfg.text_tag:
     return
-  if tag.replace('|', '') in getattr(cfg, 'hide_labels', []):
+  name = tag.replace('|', '')
+  if name in getattr(cfg, 'hide_labels', []):
     return
+  # Optional per-label override from the config:
+  #   label_overrides: {NAME: {dx:, dy:, type:, len:}}
+  ovr = (getattr(cfg, 'label_overrides', None) or {}).get(name, {})
+  dx = ovr.get('dx', dx)
+  dy = ovr.get('dy', dy)
+  tag_type = ovr.get('type', tag_type)
+  tag_line_len = ovr.get('len', tag_line_len)
   with transform():
     if tag_type < 0 or tag_type == 200:
       translate_xy(-dx, dy)
@@ -134,6 +142,17 @@ def draw_tag(tag, angle, dx, dy, tag_type):
         translate_rtheta(tag_line_len*1.2, tilt_angle)
         draw_text(tag, angle, align)
 
+
+#______________________________________________________________________________
+def _text_offset_and_align(align):
+  ''' Apply the optional text_rotation_offset (0 or 180 deg). With 180,
+  the text is turned upside down around its anchor, so the alignment
+  is mirrored to keep the text on the same side of the anchor. '''
+  offset = getattr(cfg, 'text_rotation_offset', 0)
+  if offset % 360 == 180:
+    align = {1: -1, -1: 1, 0: 10, 10: 0}[align]
+  return offset, align
+
 #______________________________________________________________________________
 def draw_text(text, angle, align):
   '''
@@ -147,9 +166,10 @@ def draw_text(text, angle, align):
   if '|' in text:
     draw_text_sub(text, angle, align)
     return
+  offset, align = _text_offset_and_align(align)
   with transform():
     move_to_xy(0, 0)
-    rotate(-cfg.global_rotation_angle + angle)
+    rotate(-cfg.global_rotation_angle + angle + offset)
     if align == 1:
       print(f'({text}) (A) stringtop 2.0 div neg 0. exch rmoveto show')
     elif align == -1:
@@ -172,9 +192,10 @@ def draw_text_sub(text, angle, align):
   def set_size(scale=1.0):
     print(f'{cfg.font} findfont {cfg.font_size*scale} scalefont setfont')
 
+  offset, align = _text_offset_and_align(align)
   with transform():
     move_to_xy(0, 0)
-    rotate(-cfg.global_rotation_angle + angle)
+    rotate(-cfg.global_rotation_angle + angle + offset)
     print('/wtot 0 def')
     for i, part in enumerate(parts):
       if not part:

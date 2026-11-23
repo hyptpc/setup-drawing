@@ -43,6 +43,31 @@ labels to show) live in `conf/*.yml`. The default is `conf/e72.yml`
 preset is named by its `variant` key, which also goes into the
 PostScript `%%Description`.
 
+North-up variant
+----------------
+
+`conf/e72-north.yml` rotates the figure so that north is up, as in the
+J-PARC CAD drawings, and compresses the forward arm:
+
+```sh
+$ ./run.py conf/e72-north.yml > tmp.ps
+$ ps2pdf -dAutoRotatePages=/None tmp.ps tmp.pdf
+$ pdfcrop --margins 10 tmp.pdf tmp.pdf
+```
+
+Use `-dAutoRotatePages=/None`; otherwise ps2pdf turns the page by
+180 degrees according to the text direction. Related options:
+
+- `text_rotation_offset` (0 or 180): extra rotation of all labels; 180
+  keeps labels upright for `global_rotation_angle: -90`. The
+  alignment is mirrored so labels stay on the same side.
+- `label_overrides`: per-label `dx`, `dy`, `type` (leader style), and
+  `len` (leader length), keyed by the label text without `|` markup.
+- `ftof_break_z`, `ftof_break_label_pos`: drawn FF z of the wavy break
+  line and the position of its distance label along the line.
+
+All options default to the previous behavior.
+
 Modules
 -------
 
