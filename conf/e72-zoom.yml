@@ -4,7 +4,7 @@
 
 # Zoomed plan view around the SHS (same drawing as e72-org at 4x
 # scale; own style via use_config_style; shorter label leaders),
-# rotated so that the beam at the FF runs from left to right.
+# rotated so that the beam at the FF runs upward.
 # The forward arm (FTOF/SAC/SFV) is ~14 m downstream; it is drawn
 # shifted upstream by ftof_shift with an axis break (see misc.draw_break)
 # so the figure stays compact.
@@ -22,7 +22,7 @@ ftof_shift: 11000     # how far upstream to bring it, FF z [mm]
 # markup stripped). Empty shows all labels.
 hide_labels: []
 
-global_rotation_angle: -76     # degree; beam axis at the FF left to right
+global_rotation_angle: 14      # degree; beam axis at the FF upward
 
 scale_factor: 0.04
 scale_length: 1               # m
@@ -30,7 +30,7 @@ scale_with_tic: false
 cm_to_point: 28.3
 paper_width: 297.0            # mm
 paper_height: 297.0           # mm
-bbox: [104.5, 96.5, 192.0, 196.5]                   # output bounding box [mm], or null
+bbox: [88.5, 88.5, 208.5, 208.5]   # then: pdfjam --angle 0; pdfcrop --bbox "36 46.8 330 274.8"
 
 font: /TimesNewRomanPSMT
 # font: /TimesNewRomanPS-BoldMT
