@@ -151,7 +151,11 @@ def _text_offset_and_align(align, use_offset=True):
   ''' Apply the optional text_rotation_offset (0 or 180 deg). With 180,
   the text is turned upside down around its anchor, so the alignment
   is mirrored to keep the text on the same side of the anchor. '''
-  offset = getattr(cfg, 'text_rotation_offset', 0) if use_offset else 0
+  offset = getattr(cfg, 'text_rotation_offset', 0)
+  if not use_offset:
+    # Text already laid out horizontally (e.g. the scale bar) still
+    # follows a 180-degree flip but not a small tilt correction.
+    offset = 180 if offset % 360 == 180 else 0
   if offset % 360 == 180:
     align = {1: -1, -1: 1, 0: 10, 10: 0}[align]
   return offset, align
