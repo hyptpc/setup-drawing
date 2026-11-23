@@ -13,6 +13,8 @@ variant: e72-zoom
 rgb_color: true
 text_tag: true
 draw_ftof: false
+draw_scale: true
+scale_position: [-618, 1552]
 draw_pmt: true
 draw_beam: true
 draw_decay: true
@@ -20,7 +22,7 @@ ftof_compress: false #true   # draw the forward arm near, with an axis break
 ftof_shift: 11000     # how far upstream to bring it, FF z [mm]
 # Element labels to suppress (matched against the tag text, subscript
 # markup stripped). Empty shows all labels.
-hide_labels: []
+hide_labels: [D3, D4, D5, Q7, Q8, S3, BHT, BLC1a, BLC1b, BLC2a, BLC2b]
 
 global_rotation_angle: 14      # degree; beam axis at the FF upward
 
@@ -30,7 +32,7 @@ scale_with_tic: false
 cm_to_point: 28.3
 paper_width: 297.0            # mm
 paper_height: 297.0           # mm
-bbox: [88.5, 88.5, 208.5, 208.5]   # then: pdfjam --angle 0; pdfcrop --bbox "36 46.8 330 274.8"
+bbox: [88.5, 88.5, 208.5, 208.5]   # then: pdfjam --angle 0; pdfcrop --bbox "36 46.8 330 298.8"
 
 font: /TimesNewRomanPSMT
 # font: /TimesNewRomanPS-BoldMT

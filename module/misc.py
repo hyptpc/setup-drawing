@@ -25,16 +25,21 @@ def draw_ff():
 #______________________________________________________________________________
 def draw_scale():
   ps.comment('Scale of length')
-  x = 4700
-  y = -7700
+  # Bar position in drawing coordinates [mm]; configurable for zoomed
+  # presets (default: lower left of the full figure).
+  x, y = getattr(cfg, 'scale_position', None) or (4700, -7700)
   scale_length = cfg.scale_length*1e3
   n_tic = int(cfg.scale_length)
-  tic_size = 300
-  subtic_size = 150
+  # Tick sizes, gaps, and bar width are in drawing mm tuned for
+  # scale_factor 0.01; keep them constant on the page for other scales.
+  k = 0.01 / cfg.scale_factor
+  tic_size = 300 if k == 1 else 300 * k
+  subtic_size = 150 if k == 1 else 150 * k
+  bar_width = 20 if k == 1 else 20 * k
   ps.set_font(font=cfg.font, font_size=cfg.font_size*0.8)
   # Rotate -90 so the bar lies horizontally on the page.
   with ps.transform(x, y, -cfg.global_rotation_angle - 90):
-    ps.set_line_style(20, 0)
+    ps.set_line_style(bar_width, 0)
     ps.move_to_xy(0, 0)
     ps.line_to_xy(scale_length, 0)
     ps.stroke()

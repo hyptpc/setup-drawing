@@ -85,6 +85,12 @@ Related options (defaults keep the previous behavior):
   `line_width` for default strokes and text. Without it, the values of
   the default preset (`conf/e72.yml`) loaded at import are used.
 - `tag_line_scale`: factor applied to the label leader lengths.
+- `scale_position`: [x, y] of the scale bar in drawing mm; the bar's
+  ticks, gap, and width keep their page size for scale_factor other
+  than 0.01.
+
+`conf/e72-overview.yml` is e72-org with the scale bar and without the
+labels of the detectors around the target (shown in e72-zoom).
 
 Modules
 -------
