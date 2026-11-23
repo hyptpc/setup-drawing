@@ -85,6 +85,10 @@ Related options (defaults keep the previous behavior):
   `line_width` for default strokes and text. Without it, the values of
   the default preset (`conf/e72.yml`) loaded at import are used.
 - `tag_line_scale`: factor applied to the label leader lengths.
+- `label_overrides` also accepts `text` to replace a label's text;
+  a newline in it draws the label on several lines.
+- `use_config_font`: use the preset's font and font size only (line
+  widths unchanged).
 - `scale_position`: [x, y] of the scale bar in drawing mm; the bar's
   ticks, gap, and width keep their page size for scale_factor other
   than 0.01.

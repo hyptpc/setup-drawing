@@ -98,6 +98,8 @@ def draw_tag(tag, angle, dx, dy, tag_type):
   # Optional per-label override from the config:
   #   label_overrides: {NAME: {dx:, dy:, type:, len:}}
   ovr = (getattr(cfg, 'label_overrides', None) or {}).get(name, {})
+  # Optional replacement text; '\n' starts a new line.
+  tag = ovr.get('text', tag)
   dx = ovr.get('dx', dx)
   dy = ovr.get('dy', dy)
   tag_type = ovr.get('type', tag_type)
@@ -170,6 +172,9 @@ def draw_text(text, angle, align, use_offset=True):
    -1: right align
   Text between | pairs is rendered as a subscript.
   '''
+  if '\n' in text:
+    _draw_text_lines(text.split('\n'), angle, align, use_offset)
+    return
   if '|' in text:
     draw_text_sub(text, angle, align, use_offset)
     return
@@ -188,6 +193,21 @@ def draw_text(text, angle, align, use_offset=True):
     elif align == 10:
       print(f'({text}) dup stringwidth pop 2.0 div neg' +
             f'(A) stringtop neg rmoveto show')
+
+#______________________________________________________________________________
+def _draw_text_lines(lines, angle, align, use_offset=True):
+  ''' Draw lines stacked vertically (1.2 x font size apart in the text
+  frame), centered as a block on the anchor. '''
+  offset, _ = _text_offset_and_align(align, use_offset)
+  step = 1.2 * cfg.font_size
+  n = len(lines)
+  for i, line in enumerate(lines):
+    dy = ((n - 1) / 2 - i) * step
+    with transform():
+      rotate(-cfg.global_rotation_angle + angle + offset)
+      print(f'0 {dy} translate')
+      rotate(cfg.global_rotation_angle - angle - offset)
+      draw_text(line, angle, align, use_offset)
 
 #______________________________________________________________________________
 def draw_text_sub(text, angle, align, use_offset=True):
