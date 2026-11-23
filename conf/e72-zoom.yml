@@ -23,6 +23,9 @@ ftof_shift: 11000     # how far upstream to bring it, FF z [mm]
 # Element labels to suppress (matched against the tag text, subscript
 # markup stripped). Empty shows all labels.
 hide_labels: [D3, D4, D5, Q7, Q8, S3, BHT, BLC1a, BLC1b, BLC2a, BLC2b]
+# Keep the HypTPC label inside the SHS outline.
+label_overrides:
+  HypTPC: {len: 180}
 
 global_rotation_angle: 14      # degree; beam axis at the FF upward
 text_rotation_offset: 14         # keep labels horizontal on the page
