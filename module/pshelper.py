@@ -102,6 +102,9 @@ def draw_tag(tag, angle, dx, dy, tag_type):
   dy = ovr.get('dy', dy)
   tag_type = ovr.get('type', tag_type)
   tag_line_len = ovr.get('len', tag_line_len)
+  scale = getattr(cfg, 'tag_line_scale', 1)
+  if 'len' not in ovr and scale != 1:
+    tag_line_len *= scale
   with transform():
     if tag_type < 0 or tag_type == 200:
       translate_xy(-dx, dy)
@@ -367,11 +370,28 @@ def set_color(color):
     print(f'{r} {g} {b} setrgbcolor')
 
 #______________________________________________________________________________
-def set_font(font=cfg.font, font_size=cfg.font_size):
+# Style defaults captured at import time (from the default preset).
+# Historical behavior: these are used even when another preset is
+# loaded. Set use_config_style: true in a preset to use its own font,
+# font_size, and line_width instead.
+_IMPORT_FONT = cfg.font
+_IMPORT_FONT_SIZE = cfg.font_size
+_IMPORT_LINE_WIDTH = cfg.line_width
+
+def _use_config_style():
+  return getattr(cfg, 'use_config_style', False)
+
+def set_font(font=None, font_size=None):
+  if font is None:
+    font = cfg.font if _use_config_style() else _IMPORT_FONT
+  if font_size is None:
+    font_size = cfg.font_size if _use_config_style() else _IMPORT_FONT_SIZE
   print(f'{font} findfont {font_size} scalefont setfont')
 
 #______________________________________________________________________________
-def set_line_style(width=cfg.line_width, color=cfg.color_black, dash=[]):
+def set_line_style(width=None, color=cfg.color_black, dash=[]):
+  if width is None:
+    width = cfg.line_width if _use_config_style() else _IMPORT_LINE_WIDTH
   if color < 0 or color is None:
     color = 1.0 # black
   print(f'{width} mm setlinewidth {color} setgray')

@@ -68,6 +68,24 @@ Use `-dAutoRotatePages=/None`; otherwise ps2pdf turns the page by
 
 All options default to the previous behavior.
 
+Zoomed SHS view
+---------------
+
+`conf/e72-zoom.yml` draws the same setup as `e72-org` at 4x scale
+around the SHS, cropped with `bbox`:
+
+```sh
+$ ./run.py conf/e72-zoom.yml > tmp.ps
+$ ps2pdf -dEPSCrop tmp.ps tmp.pdf
+```
+
+Related options (defaults keep the previous behavior):
+
+- `use_config_style`: use the preset's own `font`, `font_size`, and
+  `line_width` for default strokes and text. Without it, the values of
+  the default preset (`conf/e72.yml`) loaded at import are used.
+- `tag_line_scale`: factor applied to the label leader lengths.
+
 Modules
 -------
 
