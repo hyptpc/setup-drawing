@@ -15,7 +15,8 @@ def main():
   if len(sys.argv) > 1:
     cfg.load(sys.argv[1])
   ps.initialize()
-  misc.draw_scale()
+  if cfg.draw_scale:
+    misc.draw_scale()
   misc.draw_zaxis()
   # misc.draw_ff()
   shs.draw()
