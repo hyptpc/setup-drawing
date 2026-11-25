@@ -3,7 +3,9 @@ counters: [bac, bh2, kvc, bht]
 
 # Trigger logic in the final configuration of November 2025, also used
 # in April 2026 (run logs: Nov "E72 Run Log" H223, H382, H387; Apr
-# "2026Apr Run Log" I138). Prescale factors are shown as boxes.
+# "2026Apr Run Log" I138). Prescale factors are shown as boxes. Node
+# names shared with E104/E45 (BeamB = Beam x /BAC, HTOF signals) must
+# keep the same definition (merged in conf/trigger-all.yml).
 trigger:
   - {name: BHT, type: input, row: 0}
   - {name: BH2, type: input, row: 1, note: 'seg.\ 4--10'}
@@ -13,16 +15,16 @@ trigger:
   - {name: Beam, type: and, label: '', in: [BHT, BH2], row: 0.4}
   - {name: Mp2, type: box, label: 'Mp$\geq$2', in: [HTOF], row: 5.6}
   - {name: Fwd, type: box, in: [HTOF], row: 6.6}
-  - {name: Kbeam, type: and, label: '$K_\mathrm{beam}$', in: [Beam, ~BAC],
-     row: 1.5}
-  - {name: Dps, type: box, label: '1/600', tag: 'TRIG-D', in: [Kbeam],
-     col: 3, row: 0.2}
-  - {name: A, type: and, label: 'TRIG-A', in: [Kbeam, ~KVC, Mp2],
+  - {name: BeamB, type: and, label: '$K_\mathrm{beam}$',
+     in: [Beam, ~BAC], row: 1.5}
+  - {name: D72ps, type: box, label: '1/600', tag: 'TRIG-D',
+     in: [BeamB], col: 3, row: 0.2}
+  - {name: A72, type: and, label: 'TRIG-A', in: [BeamB, ~KVC, Mp2],
      col: 3, row: 2.0}
-  - {name: B, type: and, label: 'TRIG-B', in: [Kbeam, ~KVC, Fwd],
+  - {name: B72, type: and, label: 'TRIG-B', in: [BeamB, ~KVC, Fwd],
      col: 3, row: 3.6}
-  - {name: C, type: and, label: 'TRIG-C', in: [Beam, ~KVC, Mp2],
+  - {name: C72, type: and, label: 'TRIG-C', in: [Beam, ~KVC, Mp2],
      col: 3, row: 5.2}
-  - {name: Cps, type: box, label: '1/200', in: [C], col: 4, row: 5.2}
-  - {name: Trig, type: or, label: '', in: [Dps, A, B, Cps], col: 5,
-     row: 2.6}
+  - {name: C72ps, type: box, label: '1/200', in: [C72], col: 4, row: 5.2}
+  - {name: OR72, type: or, label: '', in: [D72ps, A72, B72, C72ps],
+     col: 5, row: 2.6, out: to DAQ}

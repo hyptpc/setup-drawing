@@ -63,8 +63,15 @@ Presets and figures
 - `figure: trigger` writes a standalone TikZ document of the trigger
   logic defined by the `trigger` list of the experiment (format and
   layout rules in `module/figure/trigger.py`; style in
-  `conf/figure/trigger.yml`). Example:
-  `./run.py conf/e72-trigger.yml > tmp.tex; pdflatex tmp.tex`.
+  `conf/figure/trigger.yml`: 11 pt Computer Modern, to be included at
+  natural size). One experiment:
+  `./run.py conf/e72-trigger.yml > tmp.tex; pdflatex tmp.tex`
+  (also `e104-trigger.yml`, `e45-trigger.yml`).
+- `trigger_experiments: [e72, e104, e45]` merges the trigger lists of
+  several experiments into one figure (`conf/trigger-all.yml`): nodes
+  of the same name are shared and must have the same type and inputs,
+  each output arrow is labeled with the experiment, and
+  `trigger_layout` sets per-node placement and labels.
 - The base settings of each figure are in `conf/figure/<figure>.yml`
   and are read before the preset, so a preset states only its
   differences. `conf/figure/k18br.yml` is also loaded at import to fix
@@ -130,8 +137,8 @@ Modules
 - `run.py` -- entry point; draws the figure named by the `figure` key.
 - `module/figure/k18br.py` -- K1.8BR setup plan view (all components).
 - `module/figure/trigger.py` -- trigger logic diagram (TikZ).
-- `module/config.py` -- loads a `conf/*.yml` preset (following
-  `extends`) into module attributes.
+- `module/config.py` -- loads a `conf/*.yml` preset over its figure
+  base and experiment settings into module attributes.
 - `module/pshelper.py` -- PostScript drawing primitives (paths, arcs,
   text tags).
 - `module/geomhelper.py` -- FF-coordinate helpers (`ff_angle`,

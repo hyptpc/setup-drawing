@@ -1,0 +1,45 @@
+# Trigger logic of E72, E104, and E45 in one figure (the trigger lists
+# of conf/experiment/*.yml merged; shared nodes drawn once). Usage:
+#   ./run.py conf/trigger-all.yml > tmp.tex; pdflatex tmp.tex
+
+figure: trigger
+variant: trigger-all
+
+trigger_experiments: [e72, e104, e45]
+trigger_experiment_labels: {e72: E72, e104: E104, e45: E45}
+
+# Placement and labels for the merged figure (rows in row_dy units).
+trigger_layout:
+  BHT: {row: 0}
+  BH2: {row: 1, note: null}
+  BAC: {row: 2.2}
+  KVC: {row: 3.1}
+  HTOF: {row: 6.4}
+  T2: {row: 9.6}
+  SCH: {row: 10.4}
+  Beam: {row: 0.5}
+  Mp1: {row: 1.6}
+  Mp2: {row: 3.9}
+  Fwd: {row: 4.9}
+  Mp3: {row: 5.9}
+  Up14: {row: 6.9}
+  Up6: {row: 7.9}
+  JJ: {row: 8.9}
+  BeamB: {row: 1.3, label: '$K/\bar{p}$', label_pos: above}
+  D72ps: {col: 3, row: 0.1, tag: D}
+  A72: {col: 3, row: 1.3, label: A}
+  B72: {col: 3, row: 2.5, label: B}
+  C72: {col: 3, row: 3.7, label: C}
+  C72ps: {col: 4, row: 3.7}
+  OR72: {col: 5, row: 1.9}
+  A104: {col: 3, row: 5.3, label: A}
+  B104: {col: 3, row: 6.8, label: B}
+  B104ps: {col: 4, row: 6.8}
+  OR104: {col: 5, row: 6.05}
+  T45: {col: 3, row: 9.0}
+trigger_gate_label: inside
+# Narrower than the base to fit the PTEP text width at natural size.
+trigger_col_dx: 1.7
+trigger_bus_base: 0.8
+trigger_bus_step: 0.17
+trigger_out_length: 1.0

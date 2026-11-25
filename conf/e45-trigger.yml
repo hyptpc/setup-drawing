@@ -1,0 +1,7 @@
+# Trigger logic of E45 (conf/experiment/e45.yml). Usage:
+#   ./run.py conf/e45-trigger.yml > tmp.tex; pdflatex tmp.tex
+
+figure: trigger
+experiment: e45
+
+variant: e45-trigger

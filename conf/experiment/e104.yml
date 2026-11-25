@@ -1,2 +1,25 @@
 # J-PARC E104 (pbar p -> phi phi). Setup of April 2026, shared with E45.
 counters: [bac, bh2, kvc, bht, t1, t2, sch]
+
+# Trigger logic chosen in the April 2026 study (Apr "E104 trigger
+# study" D77-H78; upstream veto of 14 HTOF segments, M61; run log
+# I58, I67). Trigger B is prescaled by 1/4.
+trigger:
+  - {name: BHT, type: input, row: 0}
+  - {name: BH2, type: input, row: 1}
+  - {name: BAC, type: input, row: 2}
+  - {name: HTOF, type: input, row: 4.5}
+  - {name: T2, type: input, row: 6.6}
+  - {name: Beam, type: and, label: '', in: [BHT, BH2], row: 0.4}
+  - {name: Mp2, type: box, label: 'Mp$\geq$2', in: [HTOF], row: 3.5}
+  - {name: Mp3, type: box, label: 'Mp$\geq$3', in: [HTOF], row: 4.5}
+  - {name: Up14, type: box, in: [HTOF], row: 5.5}
+  - {name: BeamB, type: and, label: '$\bar{p}_\mathrm{beam}$',
+     in: [Beam, ~BAC], row: 1.5}
+  - {name: A104, type: and, label: 'A', in: [BeamB, Mp3, ~Up14, ~T2],
+     col: 3, row: 2.0}
+  - {name: B104, type: and, label: 'B', in: [BeamB, Mp2, ~Up14, ~T2],
+     col: 3, row: 3.8}
+  - {name: B104ps, type: box, label: '1/4', in: [B104], col: 4, row: 3.8}
+  - {name: OR104, type: or, label: '', in: [A104, B104ps], col: 5,
+     row: 2.9, out: to DAQ}

@@ -1,0 +1,7 @@
+# Trigger logic of E104 (conf/experiment/e104.yml). Usage:
+#   ./run.py conf/e104-trigger.yml > tmp.tex; pdflatex tmp.tex
+
+figure: trigger
+experiment: e104
+
+variant: e104-trigger

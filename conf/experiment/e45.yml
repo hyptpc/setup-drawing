@@ -1,3 +1,22 @@
 # J-PARC E45 (pi p -> pi pi N, KY). Setup of April 2026 with the
 # counters added for the pion beams: T1, T2, and the SCH.
 counters: [bac, bh2, kvc, bht, t1, t2, sch]
+
+# Trigger logic of the April 2026 study (Apr "2026Apr Run Log" I15,
+# I25, I100, I105: BHT x BH2 x BH2-Mp1 x /HTOFupstream6 x /SCH x
+# HTOF-MP2 x /HTOF-JJ x /T2; Run94 plan RP94 p7). Inputs are listed in
+# the order of their sources from top to bottom.
+trigger:
+  - {name: BHT, type: input, row: 0}
+  - {name: BH2, type: input, row: 1}
+  - {name: HTOF, type: input, row: 3.5}
+  - {name: T2, type: input, row: 5.5}
+  - {name: SCH, type: input, row: 6.5}
+  - {name: Beam, type: and, label: '', in: [BHT, BH2], row: 0.4}
+  - {name: Mp1, type: box, label: 'Mp$=$1', in: [BH2], row: 1.5}
+  - {name: Mp2, type: box, label: 'Mp$\geq$2', in: [HTOF], row: 2.5}
+  - {name: Up6, type: box, in: [HTOF], row: 3.5}
+  - {name: JJ, type: box, in: [HTOF], row: 4.5}
+  - {name: T45, type: and, label: '',
+     in: [Beam, Mp1, Mp2, ~Up6, ~JJ, ~T2, ~SCH], col: 2, row: 3.0,
+     out: to DAQ}
