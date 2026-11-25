@@ -49,14 +49,13 @@ Presets and figures
 - `figure`: which drawing `run.py` makes. Supported: `k18br` (plan
   view of the setup in the K1.8BR beam line; the default when the key
   is absent). Further figures (e.g. `k18`, `daq`, `trigger`) are added
-  to the `FIGURES` table in `run.py` and to `module/figure/`.
-- `extends`: path of a parent preset, relative to the preset. The
-  parent is read first (recursively) and the preset's keys override
-  it, so a preset states only its differences.
-- `conf/k18br.yml` holds the full set of base settings. Every preset
-  extends it, and it is also loaded at import to fix the default font
-  and line width used without `use_config_style`; editing another
-  preset therefore no longer changes the other figures.
+  to the `FIGURES` table in `run.py`, to `module/figure/`, and to
+  `conf/figure/`.
+- The base settings of each figure are in `conf/figure/<figure>.yml`
+  and are read before the preset, so a preset states only its
+  differences. `conf/figure/k18br.yml` is also loaded at import to fix
+  the default font and line width used without `use_config_style`;
+  editing a preset therefore does not change the other figures.
 
 North-up variant
 ----------------

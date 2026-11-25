@@ -2,7 +2,6 @@
 # drawings; forward arm compressed with an axis break.
 
 figure: k18br
-extends: k18br.yml
 
 variant: e72-north
 ftof_shift: 8500      # how far upstream to bring it, FF z [mm]

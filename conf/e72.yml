@@ -1,7 +1,6 @@
 # E72 production figure: all labels and target tracks on.
 
 figure: k18br
-extends: k18br.yml
 
 variant: e72
 text_tag: false

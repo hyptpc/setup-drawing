@@ -3,7 +3,6 @@
 # rotated so that the beam at the FF runs from left to right.
 
 figure: k18br
-extends: k18br.yml
 
 variant: e72-zoom-lr
 draw_ftof: false

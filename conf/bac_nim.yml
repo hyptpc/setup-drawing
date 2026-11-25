@@ -1,7 +1,6 @@
 # Setup figure of the BAC NIM paper (Hayakawa et al.).
 
 figure: k18br
-extends: k18br.yml
 
 variant: bac_nim
 draw_ftof: false

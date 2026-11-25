@@ -2,8 +2,8 @@
 # Colors: either a grayscale value in 0..1, or an [R, G, B] list
 # (0..255 each); lists are encoded internally for pshelper.set_color.
 
-# Base settings of the K1.8BR setup figure (figure: k18br). Every
-# preset extends this file and states only its differences; it is also
+# Base settings of the K1.8BR setup figure. Read first for every preset
+# with figure: k18br (the preset states only its differences); also
 # loaded at import to fix the default font and line width.
 # The forward arm (FTOF/SAC/SFV) is ~14 m downstream; it is drawn
 # shifted upstream by ftof_shift with an axis break (see misc.draw_break)

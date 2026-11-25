@@ -2,7 +2,6 @@
 # detectors around the target are left to the zoomed view (e72-zoom).
 
 figure: k18br
-extends: k18br.yml
 
 variant: e72-overview
 ftof_compress: false #true   # draw the forward arm near, with an axis break
