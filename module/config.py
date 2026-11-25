@@ -17,14 +17,28 @@ def figure_base(figure):
   return os.path.join(CONF_DIR, 'figure', f'{figure}.yml')
 
 #______________________________________________________________________________
+def experiment_settings(experiment):
+  ''' Path of the settings of an experiment:
+  conf/experiment/<experiment>.yml. '''
+  return os.path.join(CONF_DIR, 'experiment', f'{experiment}.yml')
+
+#______________________________________________________________________________
 def read(path):
-  ''' Read a preset over the base settings of its figure. '''
+  ''' Read a preset over the base settings of its figure and, if the
+  preset names an experiment, over the settings of the experiment. '''
   preset = _read(path)
   figure = preset.get('figure', DEFAULT_FIGURE)
   base = figure_base(figure)
   if not os.path.exists(base):
     raise SystemExit(f'unknown figure "{figure}" (no {base})')
   settings = _read(base)
+  experiment = preset.get('experiment')
+  if experiment is not None:
+    path_exp = experiment_settings(experiment)
+    if not os.path.exists(path_exp):
+      raise SystemExit(f'unknown experiment "{experiment}" '
+                       f'(no {path_exp})')
+    settings.update(_read(path_exp))
   settings.update(preset)
   settings['figure'] = figure
   return settings

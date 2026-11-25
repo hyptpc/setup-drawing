@@ -7,11 +7,14 @@ from . import pshelper as ps
 
 #______________________________________________________________________________
 def draw():
+  ''' Draw the counters listed in cfg.counters (in that order) and, with
+  draw_ftof, the forward arm. '''
   ps.comment('Counter')
-  draw_bac()
-  draw_bh2()
-  draw_kvc()
-  draw_bht()
+  for name in cfg.counters:
+    if name not in COUNTERS:
+      raise SystemExit(f'unknown counter "{name}"; '
+                       f'supported: {", ".join(COUNTERS)}')
+    COUNTERS[name]()
   if cfg.draw_ftof:
     draw_cvc()
     draw_sac3()
@@ -138,3 +141,59 @@ def draw_sfv():
           ps.draw_circle(r_pmt, cfg.color_light_gray)
         ps.translate_xy(2*w, -dy if i%2 == 0 else dy)
     ps.draw_tag('SAC/SFV', 0, 200, 200, 200)
+
+#______________________________________________________________________________
+# Counters added for E45/E104 (April 2026). Positions: FF frame of
+# DCGeomParam_e72_20260413 (lines 3007, 3011, 3012); its x is positive
+# to the beam left and is drawn as -x here, as for the KVC.
+# TODO: T1 and T2 sizes are placeholders until the detector notes are
+# available; the T2 side (+x in the geometry file, -x in the April 2026
+# shift log) is to be confirmed.
+T1_Z, T1_X = 549.2, 1.5
+T1_W, T1_T = 60, 5                   # placeholder size [mm]
+T2_Z, T2_X = 200.0, 84.0
+T2_W, T2_T = 60, 5                   # placeholder size [mm]
+# SCH: identical to the J-PARC E07 SCH; 64 EJ-212 bars of 11.5 mm
+# overlapping by 1 mm (sensitive width 673 mm), 2 mm thick (drawn
+# thicker for visibility, as for the other counters).
+SCH_Z, SCH_X = 1572.0, 400.0
+SCH_W, SCH_T = 673, 20
+
+#______________________________________________________________________________
+def draw_t1():
+  ps.comment('T1')
+  x, y = geom.ff_to_xy(T1_Z)
+  with ps.transform(x, y, geom.ff_angle):
+    ps.translate_xy(-T1_X, 0)
+    ps.draw_box(T1_W / 2, T1_T / 2, cfg.color_white)
+    ps.draw_tag('T1', 0, T1_W / 2 + 10, 0, -4)
+
+#______________________________________________________________________________
+def draw_t2():
+  ps.comment('T2')
+  x, y = geom.ff_to_xy(T2_Z)
+  with ps.transform(x, y, geom.ff_angle):
+    ps.translate_xy(-T2_X, 0)
+    ps.draw_box(T2_W / 2, T2_T / 2, cfg.color_white)
+    ps.draw_tag('T2', 0, T2_W / 2 + 10, 0, 4)
+
+#______________________________________________________________________________
+def draw_sch():
+  ps.comment('SCH')
+  x, y = geom.ff_to_xy(SCH_Z)
+  with ps.transform(x, y, geom.ff_angle):
+    ps.translate_xy(-SCH_X, 0)
+    ps.draw_box(SCH_W / 2, SCH_T / 2, cfg.color_white)
+    ps.draw_tag('SCH', 0, SCH_W / 2 + 10, 0, 4)
+
+#______________________________________________________________________________
+# Counters selectable with the counters key of a preset.
+COUNTERS = {
+  'bac': draw_bac,
+  'bh2': draw_bh2,
+  'kvc': draw_kvc,
+  'bht': draw_bht,
+  't1': draw_t1,
+  't2': draw_t2,
+  'sch': draw_sch,
+}

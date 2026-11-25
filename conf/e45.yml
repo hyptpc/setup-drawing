@@ -1,0 +1,7 @@
+# Full setup of the April 2026 configuration for J-PARC E45 (labels and
+# tracks on), with the counters of conf/experiment/e45.yml.
+
+figure: k18br
+experiment: e45
+
+variant: e45

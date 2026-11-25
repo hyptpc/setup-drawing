@@ -1,0 +1,7 @@
+# Full setup of the April 2026 configuration for J-PARC E104 (labels and
+# tracks on), with the counters of conf/experiment/e104.yml.
+
+figure: k18br
+experiment: e104
+
+variant: e104

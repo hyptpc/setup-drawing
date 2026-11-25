@@ -51,6 +51,15 @@ Presets and figures
   is absent). Further figures (e.g. `k18`, `daq`, `trigger`) are added
   to the `FIGURES` table in `run.py`, to `module/figure/`, and to
   `conf/figure/`.
+- `experiment`: optional; reads `conf/experiment/<experiment>.yml`
+  (`e72`, `e45`, `e104`) after the figure base and before the preset.
+  It holds what differs between the experiments, e.g. the `counters`
+  list.
+- `counters`: counters to draw, in order (keys of `COUNTERS` in
+  `module/counter.py`: `bac`, `bh2`, `kvc`, `bht`, `t1`, `t2`,
+  `sch`). The base draws `[bac, bh2, kvc, bht]`; E45 and E104 add
+  `t1`, `t2`, `sch` (April 2026 setup). The T1 and T2 sizes are
+  placeholders (see the TODO in `module/counter.py`).
 - The base settings of each figure are in `conf/figure/<figure>.yml`
   and are read before the preset, so a preset states only its
   differences. `conf/figure/k18br.yml` is also loaded at import to fix

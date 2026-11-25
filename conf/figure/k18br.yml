@@ -15,6 +15,10 @@ variant: k18br
 
 rgb_color: true
 text_tag: true
+# Counters to draw, in this order (module/counter.py COUNTERS); the
+# forward arm is switched by draw_ftof. Experiments override this list
+# in conf/experiment/<experiment>.yml.
+counters: [bac, bh2, kvc, bht]
 draw_ftof: true
 draw_scale: true
 draw_pmt: true
