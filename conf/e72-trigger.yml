@@ -1,0 +1,7 @@
+# Trigger logic of E72 (conf/experiment/e72.yml). Usage:
+#   ./run.py conf/e72-trigger.yml > tmp.tex; pdflatex tmp.tex
+
+figure: trigger
+experiment: e72
+
+variant: e72-trigger

@@ -3,6 +3,7 @@ from .. import config as cfg
 from .. import counter
 from .. import driftchamber as dc
 from .. import misc
+from .. import pshelper as ps
 from .. import shs
 
 #______________________________________________________________________________
@@ -16,3 +17,10 @@ def draw():
   counter.draw()
   beamline.draw()
   dc.draw()
+
+#______________________________________________________________________________
+def run():
+  ''' Write the PostScript of the figure to stdout. '''
+  ps.initialize()
+  draw()
+  ps.finalize()

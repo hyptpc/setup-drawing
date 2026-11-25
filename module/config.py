@@ -54,7 +54,8 @@ def load(path=None):
       r, g, b = value
       value = -(r * 1000000 + g * 1000 + b)
     globals()[key] = value
-  globals()['font_size'] = font_size * scale_factor
+  if 'font_size' in settings:
+    globals()['font_size'] = font_size * scale_factor
 
 # Import-time defaults (font and line width kept by pshelper) come from
 # the k18br base, independent of the preset drawn.

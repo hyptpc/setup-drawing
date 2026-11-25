@@ -1,0 +1,16 @@
+# Base settings of the trigger logic diagram (figure: trigger). The
+# logic itself is the "trigger" list of conf/experiment/<experiment>.yml
+# (format: module/figure/trigger.py). Output is a standalone TikZ
+# document; compile it with pdflatex.
+figure: trigger
+variant: trigger
+trigger_font: \footnotesize
+trigger_line_width: 0.3mm
+trigger_col_dx: 2.6          # cm between columns
+trigger_row_dy: 1.0          # cm between rows
+trigger_min_gap: 1.0         # minimum row distance within a column
+trigger_gate_height: 6        # mm, minimum gate height
+trigger_input_sep: 0.22      # cm between gate inputs
+trigger_bus_base: 0.8        # cm from a column center to its nearest bus
+trigger_bus_step: 0.18       # cm between buses in front of a column
+trigger_output: to DAQ

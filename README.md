@@ -48,7 +48,7 @@ Presets and figures
 
 - `figure`: which drawing `run.py` makes. Supported: `k18br` (plan
   view of the setup in the K1.8BR beam line; the default when the key
-  is absent). Further figures (e.g. `k18`, `daq`, `trigger`) are added
+  is absent) and `trigger`. Further figures (e.g. `k18`, `daq`) are added
   to the `FIGURES` table in `run.py`, to `module/figure/`, and to
   `conf/figure/`.
 - `experiment`: optional; reads `conf/experiment/<experiment>.yml`
@@ -60,6 +60,11 @@ Presets and figures
   `sch`). The base draws `[bac, bh2, kvc, bht]`; E45 and E104 add
   `t1`, `t2`, `sch` (April 2026 setup). The T1 and T2 sizes are
   placeholders (see the TODO in `module/counter.py`).
+- `figure: trigger` writes a standalone TikZ document of the trigger
+  logic defined by the `trigger` list of the experiment (format and
+  layout rules in `module/figure/trigger.py`; style in
+  `conf/figure/trigger.yml`). Example:
+  `./run.py conf/e72-trigger.yml > tmp.tex; pdflatex tmp.tex`.
 - The base settings of each figure are in `conf/figure/<figure>.yml`
   and are read before the preset, so a preset states only its
   differences. `conf/figure/k18br.yml` is also loaded at import to fix
@@ -124,6 +129,7 @@ Modules
 
 - `run.py` -- entry point; draws the figure named by the `figure` key.
 - `module/figure/k18br.py` -- K1.8BR setup plan view (all components).
+- `module/figure/trigger.py` -- trigger logic diagram (TikZ).
 - `module/config.py` -- loads a `conf/*.yml` preset (following
   `extends`) into module attributes.
 - `module/pshelper.py` -- PostScript drawing primitives (paths, arcs,
