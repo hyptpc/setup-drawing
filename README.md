@@ -37,11 +37,26 @@ alternative, set `bbox: [x0, y0, x1, y1]` (page mm) in the config and
 use `ps2pdf -dEPSCrop`.
 
 Drawing settings (paper size, scale, fonts, colors, tracks, which
-labels to show) live in `conf/*.yml`. The default is `conf/e72.yml`
-(full setup); pass another preset as the first argument, e.g.
+labels to show) live in `conf/*.yml`. The default is `conf/e72.yml`;
+pass another preset as the first argument, e.g.
 `./run.py conf/bac_nim.yml > tmp.ps` for the BAC NIM figure. Each
 preset is named by its `variant` key, which also goes into the
 PostScript `%%Description`.
+
+Presets and figures
+-------------------
+
+- `figure`: which drawing `run.py` makes. Supported: `k18br` (plan
+  view of the setup in the K1.8BR beam line; the default when the key
+  is absent). Further figures (e.g. `k18`, `daq`, `trigger`) are added
+  to the `FIGURES` table in `run.py` and to `module/figure/`.
+- `extends`: path of a parent preset, relative to the preset. The
+  parent is read first (recursively) and the preset's keys override
+  it, so a preset states only its differences.
+- `conf/k18br.yml` holds the full set of base settings. Every preset
+  extends it, and it is also loaded at import to fix the default font
+  and line width used without `use_config_style`; editing another
+  preset therefore no longer changes the other figures.
 
 North-up variant
 ----------------
@@ -99,9 +114,10 @@ labels of the detectors around the target (shown in e72-zoom).
 Modules
 -------
 
-- `run.py` -- entry point; draws all components.
-- `module/config.py` -- loads a `conf/*.yml` preset into module
-  attributes.
+- `run.py` -- entry point; draws the figure named by the `figure` key.
+- `module/figure/k18br.py` -- K1.8BR setup plan view (all components).
+- `module/config.py` -- loads a `conf/*.yml` preset (following
+  `extends`) into module attributes.
 - `module/pshelper.py` -- PostScript drawing primitives (paths, arcs,
   text tags).
 - `module/geomhelper.py` -- FF-coordinate helpers (`ff_angle`,
