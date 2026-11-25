@@ -3,26 +3,23 @@
 import sys
 
 from module import config as cfg
-from module import beamline
-from module import counter
-from module import driftchamber as dc
-from module import misc
 from module import pshelper as ps
-from module import shs
+from module.figure import k18br
+
+# Drawing selected by the "figure" key of the preset.
+FIGURES = {
+  'k18br': k18br.draw,
+}
 
 #______________________________________________________________________________
 def main():
-  if len(sys.argv) > 1:
-    cfg.load(sys.argv[1])
+  cfg.load(sys.argv[1] if len(sys.argv) > 1 else None)
+  draw = FIGURES.get(cfg.figure)
+  if draw is None:
+    sys.exit(f'unknown figure "{cfg.figure}"; '
+             f'supported: {", ".join(FIGURES)}')
   ps.initialize()
-  if cfg.draw_scale:
-    misc.draw_scale()
-  misc.draw_zaxis()
-  # misc.draw_ff()
-  shs.draw()
-  counter.draw()
-  beamline.draw()
-  dc.draw()
+  draw()
   ps.finalize()
 
 #______________________________________________________________________________

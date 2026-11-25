@@ -61,3 +61,7 @@ track_beam_moms: [500, 425, 360]   # beam tracks to KVC [MeV/c]
 track_reaction_mom: 735.0     # K- momentum for K-p -> Lambda pi0 [MeV/c]
 track_decay_angle: 90.0       # Lambda -> p pi- decay angle theta* [deg]
 track_z_end: 700.0            # beam track end, FF z [mm]
+
+# Draw default strokes with this preset's line_width (was implicit
+# when e72.yml was the import-time base).
+use_config_style: true
