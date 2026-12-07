@@ -1,0 +1,47 @@
+# Base settings of the detector drawings (figure: detector), modeled on
+# the detector figures of the KURAMA paper (pytools/drawing). Drawn in
+# page millimetres; labels in pt. Include the PDF at its natural size
+# so the labels print at label_size (11 pt = PTEP body).
+figure: detector
+variant: detector
+detector: null               # bht, ...
+
+scale_factor: 1              # not used; keeps font_size unscaled
+paper_width: 297.0           # mm
+paper_height: 297.0          # mm
+margin_left: 30.0            # mm, left edge of the first view
+margin_top: 30.0             # mm, top of the first view
+view_gap: 24.0               # mm between stacked views
+panel_labels: true           # (a), (b), ... in the figure
+panel_dx: 16.0               # mm, panel letter left of the view
+panel_dy: 6.0                # mm, panel letter above the view
+
+font: /Times-Roman
+label_size: 11               # pt
+
+# line widths [pt] and dimension lines [mm]
+bar_line_width: 0.3
+dim_line_width: 0.3
+leader_line_width: 0.3
+beam_line_width: 0.6
+dim_head: 1.6                # arrow head length
+dim_tick: 1.2                # half length of the end ticks
+dim_gap: 2.6                 # label distance from the dimension line
+dim_offset: 4.0              # dimension line distance from the object
+label_pad: 1.5               # gap between a label and its mark
+beam_mark_radius: 2.2
+beam_head: 2.2
+
+# colors: neutral detectors, steel-blue beam (KURAMA paper palette)
+color_scint: [216, 219, 212]       # plastic scintillator, front layer
+color_scint_back: [168, 173, 164]  # scintillator, rear layer
+color_beam: [61, 99, 150]
+color_white: 1
+
+# BHT (module/detector/bht.py)
+bht_views: [front, section]
+bht_front_scale: 0.33        # page mm per mm
+bht_section_scale: 1.8
+bht_section_break: 12.0      # mm, gap for the omitted bars
+bht_beam_length: 9.0         # mm, beam arrow in the section
+bht_leader_dx: 8.0           # mm, MPPC label right of the bars

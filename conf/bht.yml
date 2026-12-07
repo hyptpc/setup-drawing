@@ -1,0 +1,8 @@
+# BHT: front view and cross section (module/detector/bht.py). Usage:
+#   ./run.py conf/bht.yml > tmp.ps; ps2pdf tmp.ps tmp.pdf
+#   pdfcrop --margins 2 tmp.pdf bht.pdf
+
+figure: detector
+detector: bht
+
+variant: bht

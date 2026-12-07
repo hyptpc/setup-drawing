@@ -3,6 +3,7 @@
 import sys
 
 from module import config as cfg
+from module.figure import detector
 from module.figure import k18br
 from module.figure import trigger
 
@@ -11,6 +12,7 @@ from module.figure import trigger
 FIGURES = {
   'k18br': k18br.run,
   'trigger': trigger.run,
+  'detector': detector.run,
 }
 
 #______________________________________________________________________________

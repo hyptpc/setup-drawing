@@ -48,9 +48,9 @@ Presets and figures
 
 - `figure`: which drawing `run.py` makes. Supported: `k18br` (plan
   view of the setup in the K1.8BR beam line; the default when the key
-  is absent) and `trigger`. Further figures (e.g. `k18`, `daq`) are added
-  to the `FIGURES` table in `run.py`, to `module/figure/`, and to
-  `conf/figure/`.
+  is absent), `trigger`, and `detector`. Further figures (e.g. `k18`,
+  `daq`) are added to the `FIGURES` table in `run.py`, to
+  `module/figure/`, and to `conf/figure/`.
 - `experiment`: optional; reads `conf/experiment/<experiment>.yml`
   (`e72`, `e45`, `e104`) after the figure base and before the preset.
   It holds what differs between the experiments, e.g. the `counters`
@@ -72,6 +72,20 @@ Presets and figures
   of the same name are shared and must have the same type and inputs,
   each output arrow is labeled with the experiment, and
   `trigger_layout` sets per-node placement and labels.
+- `figure: detector` draws a construction figure of one detector,
+  selected by `detector` (supported: `bht`), in the style of the
+  detector figures of the KURAMA paper (pytools/drawing): neutral
+  scintillator, steel-blue beam, dimension lines in mm. It is drawn in
+  page millimetres with `module/psdraw.py` (unrotated page frame, text
+  in pt); include the PDF at its natural size so the labels print at
+  `label_size` (11 pt). Style and per-detector layout are in
+  `conf/figure/detector.yml`; geometry and its sources are in
+  `module/detector/<detector>.py`. Example:
+  `./run.py conf/bht.yml > tmp.ps; ps2pdf tmp.ps tmp.pdf;
+  pdfcrop --margins 2 tmp.pdf bht.pdf`.
+  `bht_views` lists the views stacked from the top: `front` (63 bars
+  seen along the beam, upstream layer in front) and `section`
+  (horizontal cross section of both layers, end bars only).
 - The base settings of each figure are in `conf/figure/<figure>.yml`
   and are read before the preset, so a preset states only its
   differences. `conf/figure/k18br.yml` is also loaded at import to fix
