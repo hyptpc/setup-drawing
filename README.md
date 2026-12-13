@@ -98,7 +98,7 @@ Presets and figures
   Kapton cell with G10 flanges, GFRP vacuum pipe thinned around the
   cell, G10 bottom cap) and `top` (horizontal section at the beam
   height with the layer thicknesses), both with the HypTPC target
-  holder from the E72 Geant4 geometry; see `lh2_*` in
+  holder from its 2022 drawing; see `lh2_*` in
   `conf/figure/detector.yml`.
 - The base settings of each figure are in `conf/figure/<figure>.yml`
   and are read before the preset, so a preset states only its

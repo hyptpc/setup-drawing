@@ -12,15 +12,17 @@ Source: assembly drawing E72-LH2T-210920-01 and part drawings -02 to
   (0.05-0.1 mm) inside.
 - (A-4) G10 bottom cap; pipe bottom 97 mm and cap 100 mm below the
   beam axis (assembly drawing, side view).
-HypTPC target holder (G10 pipe, 3 mm; window strips 1.5 mm): Hirao,
-2022-09-06. Diameters, window size, and window angle from the E72
-Geant4 geometry (k18geant4 hyptpc-11.0.2, DetSize_E72_0, 2025-08-07):
-TargetHolder 107 / 113 mm, TargetHolderWindowPhiDz 116 deg x 100 mm,
-one window upstream and one downstream centered on the beam axis.
+HypTPC target holder: drawing "E72 target holder version 2"
+(Hayashi-Repic, 2022-09-16, HypTPC wiki): G10 pipe phi 107 / 113 mm;
+section A-A with two windows of 116 deg (pipe kept over +-32 deg),
+one upstream and one downstream; polyimide removed over 100 mm around
+the beam center; beam center 121 mm from the closed end; eight nylon
+lines of phi 0.5 mm across the windows (note of 2022-09-16). The E72
+Geant4 geometry (DetSize_E72_0) agrees.
 Not drawn: hydrogen lines, positioning plates (A-6, A-11), the upper
-part of the pipe with the cryocooler, the window strips of the holder
-(positions not given), and the holder bottom (two values in the
-Geant4 geometry).
+part of the pipe with the cryocooler, the nylon lines of the holder,
+and the holder bottom (121 mm below the beam, outside the drawn
+range).
 '''
 
 import math
