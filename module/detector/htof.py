@@ -16,10 +16,12 @@ Source: S. H. Kim, PhD thesis, Korea University (2021):
   and 50 mm above the bottom of the window.
 The readout at the window ends of the short slats is not drawn (its
 geometry is not in the source).
-Derived: with contiguous 70 mm inner faces, the inner side of the
-octagon is 4 x 70 = 280 mm and the corner bevel adds 10 tan(22.5 deg)
-= 4.14 mm, which reproduces the 74.14 mm of Fig. 3.39 (a). The plan
-view is drawn with this geometry but without an overall dimension.
+Plan view: inner side 284 mm (thesis Fig. 3.39 (b)), i.e. 342.8 mm
+from the axis, which the 2025 survey confirms (inner faces 345.0 and
+342.8 mm from the magnet center; HypTPC wiki log:e72-position-survey,
+pos_info.pdf p2); the four slats of a side are spaced evenly. The
+corner bevel 10 tan(22.5 deg) = 4.14 mm reproduces the 74.14 mm of
+Fig. 3.39 (a). The staggered window slats are not drawn.
 These are E42 values; whether the HTOF is unchanged is to be
 confirmed.
 '''
@@ -47,7 +49,9 @@ WIN_LOWER = 438.0     # mm, lower window slat
 BEAM_FROM_TOP = 62.0  # mm, beam axis below the top of the window
 N_SEG = (N_SIDE * N_PER_SIDE - 2) + 4   # 34 segments
 WINDOW_SLATS = (1, 2)  # central slats of the upstream side
-HALF_SIDE = N_PER_SIDE * SLAT_W / 2      # 140 mm
+INNER_SIDE = 284.0    # mm, inner side of the octagon (Fig. 3.39 (b))
+HALF_SIDE = INNER_SIDE / 2
+SLAT_GAP = (INNER_SIDE - N_PER_SIDE * SLAT_W) / (N_PER_SIDE - 1)
 APOTHEM = HALF_SIDE / math.tan(math.radians(CORNER_ANGLE))
 
 #______________________________________________________________________________
@@ -59,7 +63,7 @@ def _style():
 def _slat_outline(k):
   ''' Slat k of a side in (t, n): t along the side, n outward from the
   center; the end slats are beveled toward the corners. '''
-  t0 = -HALF_SIDE + k * SLAT_W
+  t0 = -HALF_SIDE + k * (SLAT_W + SLAT_GAP)
   t1 = t0 + SLAT_W
   a, b = APOTHEM, APOTHEM + SLAT_T
   lo = t0 - BEVEL if k == 0 else t0
@@ -96,6 +100,10 @@ def draw_plan(cx, cy):
   pd.line(xw, yw, xl + cfg.label_pad, yl, cfg.leader_line_width)
   pd.text(xl, yl, 'Beam window', cfg.label_size, 'r')
   pd.text(cx, cy, f'{N_SEG} segments', cfg.label_size)
+  # inner side of the downstream face
+  yd = cy + APOTHEM * s - cfg.dim_offset
+  pd.dim_h(cx - HALF_SIDE * s, cx + HALF_SIDE * s, yd, f'{INNER_SIDE:g}',
+           below=True, **_style())
   return r_out
 
 #______________________________________________________________________________
