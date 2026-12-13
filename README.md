@@ -75,7 +75,7 @@ Presets and figures
   figure uses Times (`trigger_packages: [mathptmx]`) like the
   PostScript figures; A-D label the E72 triggers only.
 - `figure: detector` draws a construction figure of one detector,
-  selected by `detector` (supported: `bht`, `htof`), in the style of the
+  selected by `detector` (supported: `bht`, `htof`, `lh2`), in the style of the
   detector figures of the KURAMA paper (pytools/drawing): neutral
   scintillator, steel-blue beam, dimension lines in mm. It is drawn in
   page millimetres with `module/psdraw.py` (unrotated page frame, text
@@ -93,6 +93,12 @@ Presets and figures
   450 / 112 / 438 mm), and `section` (side and corner slat cross
   sections with the end faces dashed); panel positions are set by
   `htof_layout` and `htof_panel_xy` (page mm).
+  `conf/lh2.yml` draws the liquid-hydrogen target from the 2021
+  assembly drawing: `side` (vertical section through the beam axis:
+  Kapton cell with G10 flanges, GFRP vacuum pipe thinned around the
+  cell, G10 bottom cap) and `top` (horizontal section at the beam
+  height with the layer thicknesses); see `lh2_*` in
+  `conf/figure/detector.yml`.
 - The base settings of each figure are in `conf/figure/<figure>.yml`
   and are read before the preset, so a preset states only its
   differences. `conf/figure/k18br.yml` is also loaded at import to fix

@@ -1,0 +1,9 @@
+# LH2 target: vertical and horizontal sections
+# (module/detector/lh2.py). Usage:
+#   ./run.py conf/lh2.yml > tmp.ps; ps2pdf tmp.ps tmp.pdf
+#   pdfcrop --margins 2 tmp.pdf lh2.pdf
+
+figure: detector
+detector: lh2
+
+variant: lh2

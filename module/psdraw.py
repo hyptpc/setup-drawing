@@ -26,8 +26,10 @@ HEAD_HALF_WIDTH = 0.35
 BG_PAD = 0.15
 BG_DESCENT = 0.25
 BG_ASCENT = 0.85
+# ISOLatin1Encoding puts the minus at '-'; HYPHEN gives a hyphen
+HYPHEN = '\u00ad'
 LATIN1 = {'×': '\\327', '±': '\\261', 'µ': '\\265',
-          '°': '\\260'}
+          '°': '\\260', HYPHEN: '\\255'}
 
 #______________________________________________________________________________
 def _rgb(color):

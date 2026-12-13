@@ -37,6 +37,11 @@ color_scint: [216, 219, 212]       # plastic scintillator, front layer
 color_scint_back: [168, 173, 164]  # scintillator, rear layer
 color_beam: [61, 99, 150]
 color_htof_window: [120, 126, 116]  # HTOF beam-window slats
+color_lh2: [214, 226, 240]   # liquid hydrogen
+color_g10: [196, 202, 176]   # G10 flanges and cap
+color_frp: [216, 219, 212]   # GFRP vacuum pipe
+color_kapton: [176, 104, 40]
+color_mylar: [110, 110, 110]
 color_white: 1
 
 # BHT (module/detector/bht.py)
@@ -66,3 +71,29 @@ htof_label_dx: 2.0           # mm, window label left of the octagon
 htof_label_dy: 6.0           # mm, window label below the octagon
 htof_window_dim_dx: 16.0     # mm, length dimension left of the slats
 htof_dash: [1.5, 1]          # pt, end-face outline
+
+# LH2 target (module/detector/lh2.py); positions in page mm
+lh2_layout:                  # view: [x, y] of the beam axis
+  side: [36, 60]
+  top: [102, 60]
+lh2_panel_xy:
+  side: [4, 100]
+  top: [78, 100]
+lh2_scale: 0.35              # page mm per mm
+lh2_pipe_top: 100.0          # mm above the beam, upper end drawn
+lh2_mylar_inset: 0.6         # mm, drawn inside the pipe wall
+lh2_mylar_width: 0.4         # pt
+lh2_kapton_width: 0.9        # pt
+lh2_lh2_dx: 12.0             # mm, LH2 label offset from the axis
+lh2_lh2_dy: 10.0
+lh2_sub_drop: 1.2            # page mm, subscript drop
+lh2_sub_size: 0.7            # subscript size relative to the label
+lh2_height_dim_x: 25.0       # mm, cell height dimension left of axis
+lh2_beam_length: 11.0        # page mm
+lh2_label_dx: 4.0            # page mm, labels right of the pipe
+lh2_pipe_label_y: 75.0       # mm, GFRP leader height
+lh2_kapton_label_y: 30.0     # mm, Kapton leader below the axis
+lh2_top_dim_y: 4.0           # page mm, diameter above the center
+lh2_top_label_y0: 9.0       # page mm, first layer label
+lh2_top_label_dy: 9.0
+lh2_top_beam: false          # beam arrow in (b)
