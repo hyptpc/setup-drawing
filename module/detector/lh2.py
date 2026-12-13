@@ -12,9 +12,18 @@ Source: assembly drawing E72-LH2T-210920-01 and part drawings -02 to
   (0.05-0.1 mm) inside.
 - (A-4) G10 bottom cap; pipe bottom 97 mm and cap 100 mm below the
   beam axis (assembly drawing, side view).
-Not drawn: hydrogen lines, positioning plates (A-6, A-11), and the
-upper part of the pipe with the cryocooler.
+HypTPC target holder (G10 pipe, 3 mm; window strips 1.5 mm): Hirao,
+2022-09-06. Diameters, window size, and window angle from the E72
+Geant4 geometry (k18geant4 hyptpc-11.0.2, DetSize_E72_0, 2025-08-07):
+TargetHolder 107 / 113 mm, TargetHolderWindowPhiDz 116 deg x 100 mm,
+one window upstream and one downstream centered on the beam axis.
+Not drawn: hydrogen lines, positioning plates (A-6, A-11), the upper
+part of the pipe with the cryocooler, the window strips of the holder
+(positions not given), and the holder bottom (two values in the
+Geant4 geometry).
 '''
+
+import math
 
 from .. import config as cfg
 from .. import psdraw as pd
@@ -33,6 +42,10 @@ CAP_T = 12.0           # mm
 VOLUME = '503 ml'
 MYLAR_T = f'0.05{pd.HYPHEN}0.1'  # mm, as given in the drawing
 MYLAR = f'Al{pd.HYPHEN}Mylar'
+HOLDER_RI = 53.5       # mm, HypTPC target holder inner radius
+HOLDER_T = 3.0         # mm
+HOLDER_WIN_H = 100.0   # mm, window height centered on the beam
+HOLDER_WIN_PHI = 116.0  # deg, window opening, up- and downstream
 
 #______________________________________________________________________________
 def _style():
@@ -94,6 +107,13 @@ def draw_side(cx, cy):
   for sg in (-1, 1):
     pd.line(X(sg * CELL_R), Y(-h - FLANGE_T), X(sg * CELL_R),
             Y(h + FLANGE_T), cfg.lh2_kapton_width, cfg.color_kapton)
+  # holder walls, open at the windows on the beam axis
+  hr = HOLDER_RI + HOLDER_T
+  for x in (-hr, HOLDER_RI):
+    for y0, y1 in ((cfg.lh2_holder_bottom, -HOLDER_WIN_H / 2),
+                   (HOLDER_WIN_H / 2, top)):
+      pd.rect(X(x), Y(y0), HOLDER_T * s, (y1 - y0) * s,
+              fill=cfg.color_g10, lw=cfg.bar_line_width)
   st = _style()
   _lh2_label(X(cfg.lh2_lh2_dx), Y(cfg.lh2_lh2_dy))
   pd.text(X(cfg.lh2_lh2_dx), Y(-cfg.lh2_lh2_dy), VOLUME, cfg.label_size)
@@ -102,9 +122,11 @@ def draw_side(cx, cy):
            f'{2 * CELL_R:g}', **st)
   pd.dim_h(X(-ro), X(ro), Y(CAP_BOTTOM) - cfg.dim_offset,
            f'{2 * ro:g}', below=True, **st)
-  _beam(X(-ro) - cfg.lh2_beam_length, X(-ro) - cfg.label_pad, cy)
+  _beam(X(-hr) - cfg.lh2_beam_length, X(-hr) - cfg.label_pad, cy)
   # leaders on the right
-  xl = X(ro) + cfg.lh2_label_dx
+  xl = X(hr) + cfg.lh2_label_dx
+  _leader(X(hr), Y(cfg.lh2_holder_label_y), xl, Y(cfg.lh2_holder_label_y),
+          'Holder')
   _leader(X(CELL_R / 2), Y(h + FLANGE_T / 2), xl, Y(h + FLANGE_T / 2),
           'G10 flange')
   _leader(X(ro), Y(cfg.lh2_pipe_label_y), xl, Y(cfg.lh2_pipe_label_y),
@@ -119,6 +141,17 @@ def draw_top(cx, cy):
   ''' Horizontal section at the beam height, centered at (cx, cy). '''
   s = cfg.lh2_scale
   rw = PIPE_RI + WIN_T
+  hr = HOLDER_RI + HOLDER_T
+  n = cfg.lh2_arc_points
+  for phi in (0, 180):
+    a0 = math.radians(phi + HOLDER_WIN_PHI / 2)
+    a1 = math.radians(phi + 180 - HOLDER_WIN_PHI / 2)
+    arc = [a0 + (a1 - a0) * k / n for k in range(n + 1)]
+    pts = ([(cx + hr * s * math.cos(a), cy + hr * s * math.sin(a))
+            for a in arc] +
+           [(cx + HOLDER_RI * s * math.cos(a),
+             cy + HOLDER_RI * s * math.sin(a)) for a in reversed(arc)])
+    pd.polygon(pts, fill=cfg.color_g10, lw=cfg.bar_line_width)
   pd.circle(cx, cy, rw * s, fill=cfg.color_frp, lw=cfg.bar_line_width)
   pd.circle(cx, cy, PIPE_RI * s, fill=1, lw=cfg.bar_line_width)
   pd.circle(cx, cy, (PIPE_RI - cfg.lh2_mylar_inset) * s,
@@ -129,18 +162,20 @@ def draw_top(cx, cy):
   pd.dim_h(cx - CELL_R * s, cx + CELL_R * s, cy + cfg.lh2_top_dim_y,
            f'{2 * CELL_R:g}', **st)
   if cfg.lh2_top_beam:
-    _beam(cx - rw * s - cfg.lh2_beam_length,
-          cx - rw * s - cfg.label_pad, cy)
-  # layer labels on the right, leaders to the layers at 45 deg
-  c = 2 ** -0.5
-  xl = cx + rw * s + cfg.lh2_label_dx
-  layers = [(rw - WIN_T / 2, f'GFRP, {WIN_T:g}'),
+    _beam(cx - hr * s - cfg.lh2_beam_length,
+          cx - hr * s - cfg.label_pad, cy)
+  # layer labels on the right; leaders at cfg.lh2_leader_deg (the
+  # holder one clears the window)
+  xl = cx + hr * s + cfg.lh2_label_dx
+  layers = [(hr - HOLDER_T / 2, f'Holder, {HOLDER_T:g}'),
+            (rw - WIN_T / 2, f'GFRP, {WIN_T:g}'),
             (PIPE_RI - cfg.lh2_mylar_inset, f'{MYLAR}, {MYLAR_T}'),
             (CELL_R, f'Kapton, {KAPTON_T:g}')]
-  for k, (r, label) in enumerate(layers):
+  for k, ((r, label), deg) in enumerate(zip(layers, cfg.lh2_leader_deg)):
     yl = cy + cfg.lh2_top_label_y0 - k * cfg.lh2_top_label_dy
-    sg = 1 if k == 0 else -1
-    _leader(cx + r * s * c, cy + sg * r * s * c, xl, yl, label)
+    a = math.radians(deg)
+    _leader(cx + r * s * math.cos(a), cy + r * s * math.sin(a), xl, yl,
+            label)
 
 #______________________________________________________________________________
 def draw():

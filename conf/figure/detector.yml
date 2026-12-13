@@ -79,7 +79,7 @@ lh2_layout:                  # view: [x, y] of the beam axis
 lh2_panel_xy:
   side: [4, 100]
   top: [78, 100]
-lh2_scale: 0.35              # page mm per mm
+lh2_scale: 0.32              # page mm per mm
 lh2_pipe_top: 100.0          # mm above the beam, upper end drawn
 lh2_mylar_inset: 0.6         # mm, drawn inside the pipe wall
 lh2_mylar_width: 0.4         # pt
@@ -91,9 +91,13 @@ lh2_sub_size: 0.7            # subscript size relative to the label
 lh2_height_dim_x: 25.0       # mm, cell height dimension left of axis
 lh2_beam_length: 11.0        # page mm
 lh2_label_dx: 4.0            # page mm, labels right of the pipe
-lh2_pipe_label_y: 75.0       # mm, GFRP leader height
+lh2_pipe_label_y: 30.0       # mm, GFRP leader height
 lh2_kapton_label_y: 30.0     # mm, Kapton leader below the axis
+lh2_holder_label_y: 75.0     # mm, holder leader height
+lh2_holder_bottom: -110.0    # mm, lower end of the holder drawn
+lh2_arc_points: 24
+lh2_leader_deg: [68, 45, -45, -45]  # holder, GFRP, Al-Mylar, Kapton
 lh2_top_dim_y: 4.0           # page mm, diameter above the center
-lh2_top_label_y0: 9.0       # page mm, first layer label
-lh2_top_label_dy: 9.0
+lh2_top_label_y0: 13.0       # page mm, first layer label
+lh2_top_label_dy: 8.0
 lh2_top_beam: false          # beam arrow in (b)
