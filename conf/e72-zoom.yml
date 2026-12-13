@@ -13,14 +13,14 @@ ftof_shift: 11000     # how far upstream to bring it, FF z [mm]
 # markup stripped). Empty shows all labels.
 hide_labels: [D3, D4, D5, Q7, Q8, S3, BHT, BLC1a, BLC1b, BLC2a, BLC2b]
 # Keep labels clear of the SHS outline (inside or outside); the SHS
-# label uses the name in the magnet paper (Ahn et al. 2023); the KVC
+# label is "SHS magnet" (SHS = whole spectrometer); the KVC
 # leader points away from the tracks.
 label_overrides:
   HypTPC: {len: 180}
   HTOF: {len: 230}
   LH2 Target: {len: 330}
   BAC: {len: 900}
-  SHS: {text: "Superconducting\nHelmholtz magnet"}
+  SHS: {text: SHS magnet}
   KVC: {type: 4, len: 600}
 global_rotation_angle: 14      # degree; beam axis at the FF upward
 text_rotation_offset: 14         # keep labels horizontal on the page
@@ -31,3 +31,5 @@ font_size: 303                # 11 pt in print at 0.7 textwidth
 line_width: 10
 use_config_style: true
 tag_line_scale: 0.35
+# Beam track at 735 MeV/c, the center of the E72 interest
+track_beam_moms: [735]

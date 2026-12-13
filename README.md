@@ -145,6 +145,11 @@ Related options (defaults keep the previous behavior):
 `conf/e72-overview.yml` is e72-org with the scale bar and without the
 labels of the detectors around the target (shown in e72-zoom).
 
+In the paper presets `e72-overview-noftof` and `e72-zoom` the magnet
+is labeled "SHS magnet" (SHS denotes the whole Superconducting Hyperon
+Spectrometer) and one beam track is drawn at 735 MeV/c
+(`track_beam_moms: [735]`, the center of the E72 interest).
+
 Modules
 -------
 

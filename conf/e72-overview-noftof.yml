@@ -13,3 +13,9 @@ ftof_shift: 11000     # how far upstream to bring it, FF z [mm]
 hide_labels: [KVC, HTOF, HypTPC, LH2 Target, BAC]
 font_size: 1045                # 11 pt in print at 0.8 textwidth
 use_config_font: true
+# The magnet is the "SHS magnet"; SHS denotes the whole Superconducting
+# Hyperon Spectrometer (BAC and KVC papers).
+label_overrides:
+  SHS: {text: SHS magnet}
+# Beam track at 735 MeV/c, as in e72-zoom
+track_beam_moms: [735]
