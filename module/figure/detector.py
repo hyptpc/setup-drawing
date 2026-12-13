@@ -1,10 +1,12 @@
 from .. import config as cfg
 from .. import psdraw as pd
 from ..detector import bht
+from ..detector import htof
 
 # Detector drawings selected by the "detector" key of the preset.
 DETECTORS = {
   'bht': bht.draw,
+  'htof': htof.draw,
 }
 
 #______________________________________________________________________________

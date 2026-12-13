@@ -36,6 +36,7 @@ beam_head: 2.2
 color_scint: [216, 219, 212]       # plastic scintillator, front layer
 color_scint_back: [168, 173, 164]  # scintillator, rear layer
 color_beam: [61, 99, 150]
+color_htof_window: [120, 126, 116]  # HTOF beam-window slats
 color_white: 1
 
 # BHT (module/detector/bht.py)
@@ -45,3 +46,23 @@ bht_section_scale: 1.8
 bht_section_break: 12.0      # mm, gap for the omitted bars
 bht_beam_length: 9.0         # mm, beam arrow in the section
 bht_leader_dx: 8.0           # mm, MPPC label right of the bars
+
+# HTOF (module/detector/htof.py); positions in page mm
+htof_layout:                 # view: [x, y] (plan: center; others:
+  plan: [58, 222]            # lower-left corner of the slats)
+  window: [118, 186]
+  section: [34, 152]
+htof_panel_xy:               # panel letters, page mm
+  plan: [16, 262]
+  window: [94, 262]
+  section: [16, 170]
+htof_plan_scale: 0.075       # page mm per mm
+htof_window_scale: 0.075
+htof_section_scale: 0.6
+htof_section_gap: 24.0       # mm between the two cross sections
+htof_beam_length: 9.0        # mm, beam arrow below the octagon
+htof_beam_stop: 0.55         # arrow tip, fraction of the inner radius
+htof_label_dx: 2.0           # mm, window label left of the octagon
+htof_label_dy: 6.0           # mm, window label below the octagon
+htof_window_dim_dx: 16.0     # mm, length dimension left of the slats
+htof_dash: [1.5, 1]          # pt, end-face outline

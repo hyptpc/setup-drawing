@@ -1,0 +1,9 @@
+# HTOF: plan view, beam window, slat cross sections
+# (module/detector/htof.py). Usage:
+#   ./run.py conf/htof.yml > tmp.ps; ps2pdf tmp.ps tmp.pdf
+#   pdfcrop --margins 2 tmp.pdf htof.pdf
+
+figure: detector
+detector: htof
+
+variant: htof

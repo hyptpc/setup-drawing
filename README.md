@@ -71,9 +71,11 @@ Presets and figures
   several experiments into one figure (`conf/trigger-all.yml`): nodes
   of the same name are shared and must have the same type and inputs,
   each output arrow is labeled with the experiment, and
-  `trigger_layout` sets per-node placement and labels.
+  `trigger_layout` sets per-node placement and labels. The merged
+  figure uses Times (`trigger_packages: [mathptmx]`) like the
+  PostScript figures; A-D label the E72 triggers only.
 - `figure: detector` draws a construction figure of one detector,
-  selected by `detector` (supported: `bht`), in the style of the
+  selected by `detector` (supported: `bht`, `htof`), in the style of the
   detector figures of the KURAMA paper (pytools/drawing): neutral
   scintillator, steel-blue beam, dimension lines in mm. It is drawn in
   page millimetres with `module/psdraw.py` (unrotated page frame, text
@@ -86,6 +88,11 @@ Presets and figures
   `bht_views` lists the views stacked from the top: `front` (63 bars
   seen along the beam, upstream layer in front) and `section`
   (horizontal cross section of both layers, end bars only).
+  `conf/htof.yml` draws the HTOF: `plan` (octagon of 34 segments,
+  window slats darker), `window` (upstream side seen along the beam,
+  450 / 112 / 438 mm), and `section` (side and corner slat cross
+  sections with the end faces dashed); panel positions are set by
+  `htof_layout` and `htof_panel_xy` (page mm).
 - The base settings of each figure are in `conf/figure/<figure>.yml`
   and are read before the preset, so a preset states only its
   differences. `conf/figure/k18br.yml` is also loaded at import to fix

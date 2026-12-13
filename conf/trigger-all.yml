@@ -18,7 +18,9 @@ trigger_layout:
   T2: {row: 9.6}
   SCH: {row: 10.4}
   Beam: {row: 0.5}
-  Mp1: {row: 1.6}
+  # Below the K/pbar gate (rows 0.97-1.63) so that its wire to E45
+  # does not run through the gate.
+  Mp1: {row: 1.85}
   Mp2: {row: 3.9}
   Fwd: {row: 4.9}
   Mp3: {row: 5.9}
@@ -26,14 +28,15 @@ trigger_layout:
   Up6: {row: 7.9}
   JJ: {row: 8.9}
   BeamB: {row: 1.3, label: '$K/\bar{p}$', label_pos: above}
-  D72ps: {col: 3, row: 0.1, tag: D}
+  D72ps: {col: 3, row: 0.1, tag: null, label: 'D: 1/600'}
   A72: {col: 3, row: 1.3, label: A}
   B72: {col: 3, row: 2.5, label: B}
   C72: {col: 3, row: 3.7, label: C}
   C72ps: {col: 4, row: 3.7}
   OR72: {col: 5, row: 1.9}
-  A104: {col: 3, row: 5.3, label: A}
-  B104: {col: 3, row: 6.8, label: B}
+  # E104 gates unlabeled: A-D in the figure are the E72 TRIG-A..D.
+  A104: {col: 3, row: 5.3, label: ''}
+  B104: {col: 3, row: 6.8, label: ''}
   B104ps: {col: 4, row: 6.8}
   OR104: {col: 5, row: 6.05}
   T45: {col: 3, row: 9.0}
@@ -41,5 +44,7 @@ trigger_gate_label: inside
 # Narrower than the base to fit the PTEP text width at natural size.
 trigger_col_dx: 1.7
 trigger_bus_base: 0.8
-trigger_bus_step: 0.17
+trigger_bus_step: 0.19
 trigger_out_length: 1.0
+# Times, as the labels of Figs. 1-3 (PostScript Times) in the paper.
+trigger_packages: [mathptmx]
