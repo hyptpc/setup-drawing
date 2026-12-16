@@ -17,11 +17,16 @@ Source: S. H. Kim, PhD thesis, Korea University (2021):
 The readout at the window ends of the short slats is not drawn (its
 geometry is not in the source).
 Plan view: inner side 284 mm (thesis Fig. 3.39 (b)), i.e. 342.8 mm
-from the axis, which the 2025 survey confirms (inner faces 345.0 and
-342.8 mm from the magnet center; HypTPC wiki log:e72-position-survey,
-pos_info.pdf p2); the four slats of a side are spaced evenly. The
-corner bevel 10 tan(22.5 deg) = 4.14 mm reproduces the 74.14 mm of
+from the axis, which the 2025 survey confirms (inner faces of the +x
+and -x walls 342.8 and 345.0 mm from x0; HypTPC wiki
+log:e72-position-survey, pos_info.pdf p2); the four slats of a side
+are spaced evenly.
+The corner bevel 10 tan(22.5 deg) = 4.14 mm reproduces the 74.14 mm of
 Fig. 3.39 (a). The staggered window slats are not drawn.
+Segment numbers (from 1) follow the E72 Geant4 geometry
+(DetectorConstruction.cc, copy number + 1): 1-6 on the upstream side
+from +x (left with the beam upward) to -x, 2-5 being the window slats,
+then four per side toward the -x side.
 These are E42 values; whether the HTOF is unchanged is to be
 confirmed.
 '''
@@ -48,6 +53,7 @@ WIN_GAP = 112.0       # mm, window height
 WIN_LOWER = 438.0     # mm, lower window slat
 BEAM_FROM_TOP = 62.0  # mm, beam axis below the top of the window
 N_SEG = (N_SIDE * N_PER_SIDE - 2) + 4   # 34 segments
+N_UPSTREAM = 6        # segments on the upstream side
 WINDOW_SLATS = (1, 2)  # central slats of the upstream side
 INNER_SIDE = 284.0    # mm, inner side of the octagon (Fig. 3.39 (b))
 HALF_SIDE = INNER_SIDE / 2
@@ -71,6 +77,14 @@ def _slat_outline(k):
   return [(t0, a), (t1, a), (hi, b), (lo, b)]
 
 #______________________________________________________________________________
+def _segment(j, k):
+  ''' Segment number (from 1) of slat k on side j, window slats
+  excluded. '''
+  if j == 0:
+    return 1 if k == 0 else N_UPSTREAM
+  return N_UPSTREAM + (j - 1) * N_PER_SIDE + k + 1
+
+#______________________________________________________________________________
 def draw_plan(cx, cy):
   ''' Plan view centered at (cx, cy); side 0 is upstream (bottom) and
   the beam goes upward. '''
@@ -85,6 +99,12 @@ def draw_plan(cx, cy):
       window = j == 0 and k in WINDOW_SLATS
       pd.polygon(pts, fill=cfg.color_htof_window if window
                  else cfg.color_scint, lw=cfg.bar_line_width)
+    # segment numbers of the end slats, outside the octagon
+    rn = (APOTHEM + SLAT_T) * s + cfg.htof_number_gap
+    for k in (0, N_PER_SIDE - 1):
+      t = (-HALF_SIDE + k * (SLAT_W + SLAT_GAP) + SLAT_W / 2) * s
+      pd.text(cx + rn * nx + t * tx, cy + rn * ny + t * ty,
+              str(_segment(j, k)), cfg.label_size)
   r_out = (APOTHEM + SLAT_T) * s
   # beam from below into the window
   y0 = cy - r_out - cfg.htof_beam_length

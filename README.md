@@ -89,10 +89,10 @@ Presets and figures
   seen along the beam, upstream layer in front) and `section`
   (horizontal cross section of both layers, end bars only).
   `conf/htof.yml` draws the HTOF: `plan` (octagon of 34 segments,
-  inner side 284 mm, window slats darker), `window` (upstream side
-  seen along the beam, 450 / 112 / 438 mm), and `section` (side and
-  corner slat cross
-  sections with the end faces dashed); panel positions are set by
+  inner side 284 mm, window slats darker, segment numbers of the end
+  slats), `window` (upstream side seen along the beam, 450 / 112 /
+  438 mm), and `section` (side and corner slat cross sections with
+  the end faces dashed); panel positions are set by
   `htof_layout` and `htof_panel_xy` (page mm).
   `conf/lh2.yml` draws the liquid-hydrogen target from the 2021
   assembly drawing: `side` (vertical section through the beam axis:

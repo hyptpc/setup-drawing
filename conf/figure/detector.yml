@@ -65,8 +65,9 @@ htof_plan_scale: 0.075       # page mm per mm
 htof_window_scale: 0.075
 htof_section_scale: 0.6
 htof_section_gap: 24.0       # mm between the two cross sections
-htof_beam_length: 9.0        # mm, beam arrow below the octagon
+htof_beam_length: 11.5       # mm, beam arrow below the octagon
 htof_beam_stop: 0.55         # arrow tip, fraction of the inner radius
+htof_number_gap: 3.2         # mm, segment numbers outside the octagon
 htof_label_dx: 2.0           # mm, window label left of the octagon
 htof_label_dy: 6.0           # mm, window label below the octagon
 htof_window_dim_dx: 16.0     # mm, length dimension left of the slats
