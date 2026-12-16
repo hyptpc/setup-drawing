@@ -26,7 +26,7 @@ trigger_layout:
   Mp3: {row: 5.9}
   Up14: {row: 6.9}
   Up6: {row: 7.9}
-  JJ: {row: 8.9}
+  Adj: {row: 8.9}
   BeamB: {row: 1.3, label: '$K/\bar{p}$', label_pos: above}
   D72ps: {col: 3, row: 0.1, tag: null, label: 'D: 1/600'}
   A72: {col: 3, row: 1.3, label: A}

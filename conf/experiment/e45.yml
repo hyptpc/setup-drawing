@@ -5,7 +5,8 @@ counters: [bac, bh2, kvc, bht, t1, t2, sch]
 # Trigger logic of the April 2026 study (Apr "2026Apr Run Log" I15,
 # I25, I100, I105: BHT x BH2 x BH2-Mp1 x /HTOFupstream6 x /SCH x
 # HTOF-MP2 x /HTOF-JJ x /T2; Run94 plan RP94 p7). Inputs are listed in
-# the order of their sources from top to bottom.
+# the order of their sources from top to bottom. Adj (adjacent-segment
+# veto) is the signal called JJ in the run logs.
 trigger:
   - {name: BHT, type: input, row: 0}
   - {name: BH2, type: input, row: 1}
@@ -16,7 +17,7 @@ trigger:
   - {name: Mp1, type: box, label: 'Mp$=$1', in: [BH2], row: 1.5}
   - {name: Mp2, type: box, label: 'Mp$\geq$2', in: [HTOF], row: 2.5}
   - {name: Up6, type: box, in: [HTOF], row: 3.5}
-  - {name: JJ, type: box, in: [HTOF], row: 4.5}
+  - {name: Adj, type: box, in: [HTOF], row: 4.5}
   - {name: T45, type: and, label: '',
-     in: [Beam, Mp1, Mp2, ~Up6, ~JJ, ~T2, ~SCH], col: 2, row: 3.0,
+     in: [Beam, Mp1, Mp2, ~Up6, ~Adj, ~T2, ~SCH], col: 2, row: 3.0,
      out: to DAQ}
