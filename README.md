@@ -164,6 +164,7 @@ In the paper presets `e72-overview-noftof` and `e72-zoom` the magnet
 is labeled "SHS magnet" (SHS denotes the whole Superconducting Hyperon
 Spectrometer) and one beam track is drawn at 735 MeV/c
 (`track_beam_moms: [735]`, the center of the E72 interest).
+`e72-overview-noftof` also draws the SCH in the April 2026 geometry.
 
 Modules
 -------

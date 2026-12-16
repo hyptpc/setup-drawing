@@ -19,3 +19,5 @@ label_overrides:
   SHS: {text: SHS magnet}
 # Beam track at 735 MeV/c, as in e72-zoom
 track_beam_moms: [735]
+# SCH at its position of April 2026 (T1 and T2 have no recorded size)
+counters: [bac, bh2, kvc, bht, sch]
